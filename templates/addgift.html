@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Gift</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .form-container h2 {
+            font-weight: bold;
+            color: #0d6efd;
+        }
+        .btn-primary {
+            border-radius: 10px;
+        }
+        .preview-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-container">
+        <h2 class="text-center mb-4">Add New Gift</h2>
+
+        <form  method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Gift Name -->
+            <div class="mb-3">
+                <label for="giftName" class="form-label fw-semibold">Gift Name</label>
+                <input type="text" id="giftName" name="Giftname" class="form-control" placeholder="Enter gift name" required>
+            </div>
+
+          
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label for="giftDescription" class="form-label fw-semibold">Description</label>
+                <textarea id="giftDescription" name="Description" class="form-control" rows="3" placeholder="Enter short description"></textarea>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+                <label for="giftPrice" class="form-label fw-semibold">Points</label>
+                <input type="number" id="giftPrice" name="Points" class="form-control" placeholder="Enter point to redeem" required>
+            </div>
+
+            <!-- Gift Image -->
+            <div class="mb-3">
+                <label for="giftImage" class="form-label fw-semibold">Gift Image</label>
+                <input type="file" id="giftImage" name="Image" class="form-control" accept="image/*" required>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'managegift' %}" class="btn btn-outline-secondary">Back</a>
+                <button type="submit" class="btn btn-primary">Add Gift</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
