@@ -72,6 +72,12 @@
                 <input type="file" id="giftImage" name="Image" class="form-control" accept="image/*" required>
             </div>
 
+            <!-- Gift Count -->
+            <div class="mb-3">
+                <label for="giftImage" class="form-label fw-semibold">Gift Quantity</label>
+                <input type="number" id="giftImage" name="Quantity" class="form-control" required>
+            </div>
+
             <!-- Submit Button -->
             <div class="d-flex justify-content-between mt-4">
                 <a href="{% url 'managegift' %}" class="btn btn-outline-secondary">Back</a>
